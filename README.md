@@ -71,35 +71,6 @@ The CARE heatmap reports whether each study described practices corresponding to
 
 `Y` means the indicator was reported and `NR` means it was not reported.
 
-## Running the scripts
-
-Run scripts from the repository root. Each script derives the repository location from its own file path and creates its output directory when needed.
-
-Examples:
-
-```bash
-Rscript scripts/alpha_diversity/plot_alpha_direction_4metrics.R
-Rscript scripts/meta_analysis/run_adult_healthy_alpha_meta_analysis.R
-Rscript scripts/care_principles/plot_care_reporting_heatmap.R
-```
-
-### Input-to-output map
-
-| Analysis | Main input | Script | Main output |
-|---|---|---|---|
-| Geographic evidence map | `data/evidence_mapping/country_studies.csv` | `scripts/evidence_mapping/plot_review_country_distribution.R` | `figures/evidence_mapping/country_distribution.svg` |
-| Descriptive summaries | `data/evidence_mapping/*.csv` | `scripts/evidence_mapping/plot_*` | `figures/evidence_mapping/` |
-| Alpha-diversity direction | `data/alpha_diversity/alpha_direction_8metrics.csv` | `scripts/alpha_diversity/plot_alpha_direction_*.R` | `figures/alpha_diversity/` |
-| Taxa direction | `data/taxa_direction/*.csv` | `scripts/taxa_direction/plot_taxa_direction_*.R` | `figures/taxa_direction/` |
-| Adult healthy meta-analysis | `data/meta_analysis/*.csv` | `scripts/meta_analysis/run_adult_healthy_alpha_meta_analysis.R` | `figures/meta_analysis/` and `results/meta_analysis/` |
-| CARE reporting | `data/care_principles/care_indicators.csv` | `scripts/care_principles/plot_care_reporting_heatmap.R` | `figures/care_principles/care_reporting_heatmap.svg` |
-
 ## Software
 
 Analyses and visualisations were developed in R 4.5.1. Key packages include `ggplot2`, `dplyr`, `tidyr`, `patchwork`, `svglite`, `sf`, `rnaturalearth`, and `metafor`.
-
-Package requirements are checked at the beginning of each script. Local package libraries and machine-specific paths are not included in the repository.
-
-## Data scope
-
-The deposited files contain aggregated, study-level information extracted from publicly available reports. They do not contain participant-level data. CARE internal notes and other working annotations have been excluded from the public dataset.
