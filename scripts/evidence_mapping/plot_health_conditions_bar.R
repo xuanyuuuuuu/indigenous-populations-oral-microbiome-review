@@ -2,6 +2,7 @@
 
 # Horizontal bar chart of health conditions represented in the review.
 
+export_svg <- Sys.getenv("REVIEW_SVG") == "1"
 script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
 script_file <- if (length(script_arg) > 0L) {
   normalizePath(sub("^--file=", "", script_arg[1]), mustWork = FALSE)
@@ -10,10 +11,6 @@ script_file <- if (length(script_arg) > 0L) {
 }
 
 project_dir <- dirname(dirname(dirname(script_file)))
-project_library <- file.path(project_dir, "R_library")
-if (dir.exists(project_library)) {
-  .libPaths(c(project_library, .libPaths()))
-}
 
 required_packages <- c("ggplot2", "dplyr", "scales")
 missing_packages <- required_packages[
@@ -34,12 +31,25 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
-health_conditions <- read.csv(
-  file.path(project_dir, "data", "evidence_mapping", "health_conditions.csv"),
-  stringsAsFactors = FALSE,
-  check.names = FALSE
+# Explicit healthy groups include periodontal and implant health.
+# Absence of caries alone is not evidence of general health.
+studies <- read.csv(file.path(project_dir, "data", "evidence_mapping", "health_conditions.csv"),
+                    encoding = "UTF-8", check.names = FALSE)
+rules <- c(
+  "Generally healthy" = "Includes explicitly healthy or apparently healthy groups, including periodontal or implant health. Caries-free alone is insufficient.",
+  "Dental caries" = "Includes reported caries, caries severity and mixed caries status.",
+  "Not assessed/reported" = "No specific condition reported. Includes Velsko 2023, described as mixed oral health status without details in Table 1. Exclusive category.",
+  "Periodontal / peri-implant conditions" = "Includes gingival, periodontal and peri-implant conditions.",
+  "Systemic conditions" = "Includes diabetes (including self-report) and mixed cardiometabolic health.",
+  "Dental fluorosis" = "Includes reported dental fluorosis."
 )
-
+studies[["Not assessed/reported"]] <- pmax(studies[["Not assessed/reported"]], studies[["Mixed oral health (unspecified)"]])
+flags <- as.matrix(studies[,names(rules)])
+stopifnot(nrow(studies)==37, !anyDuplicated(studies[[1]]), !anyDuplicated(studies$Title),
+          all(flags %in% 0:1), all(rowSums(flags)>0),
+          all(rowSums(flags)[flags[,3]==1]==1))
+health_conditions <- data.frame(Health_Condition=colnames(flags), n=colSums(flags)) |>
+  arrange(desc(n))
 # Preserve the supplied order for tied values and display the largest at the top.
 health_conditions <- health_conditions |>
   mutate(
@@ -68,8 +78,8 @@ bar_plot <- ggplot(
     color = "#222222"
   ) +
   scale_x_continuous(
-    breaks = seq(0, 10, by = 2),
-    limits = c(0, 11),
+    breaks = seq(0, max(health_conditions$n) + 1, by = 2),
+    limits = c(0, max(health_conditions$n) + 1.5),
     expand = expansion(mult = c(0, 0))
   ) +
   labs(
@@ -89,21 +99,40 @@ bar_plot <- ggplot(
   )
 
 output_dir <- file.path(project_dir, "figures", "evidence_mapping")
+result_dir <- file.path(project_dir, "results", "evidence_mapping")
+dir.create(result_dir, recursive=TRUE, showWarnings=FALSE)
 dir.create(output_dir, showWarnings = FALSE, recursive = TRUE)
+labels <- as.character(health_conditions$Health_Condition)
+ids <- sprintf("%02d: %s %s", studies[[1]], studies$Author, studies$Year)
+audit <- data.frame(
+  Category = labels, Studies = health_conditions$n, Denominator = nrow(studies),
+  Percent = sprintf("%.1f", 100 * health_conditions$n / nrow(studies)),
+  Coding_rule = unname(rules[labels]),
+  Included_studies = vapply(labels, function(k)
+    paste(ids[flags[,k] == 1], collapse = "; "), character(1)),
+  Note = "Each study counts once per applicable category. Percentages use all studies and may sum to more than 100%. IDs refer to health_conditions.csv.",
+  row.names = NULL
+)
+con <- file(file.path(result_dir, "health_conditions_summary.csv"), "wb")
+writeBin(as.raw(c(239,187,191)), con)
+csv_line <- function(x) paste0('"', gsub('"', '""', enc2utf8(x), fixed=TRUE), '"', collapse=",")
+lines <- c(csv_line(names(audit)), apply(audit, 1, csv_line))
+writeBin(charToRaw(enc2utf8(paste0(paste(lines, collapse = "\r\n"), "\r\n"))), con)
+close(con)
 base_file <- file.path(output_dir, "health_conditions_bar")
 
 ggsave(
   paste0(base_file, ".png"), bar_plot,
   width = 180, height = 88, units = "mm", dpi = 600, bg = "white"
 )
-if (requireNamespace("svglite", quietly = TRUE)) {
-  ggsave(
+
+
+if (export_svg) {
+  if (export_svg) ggsave(
     paste0(base_file, ".svg"), bar_plot,
     width = 180, height = 88, units = "mm",
     device = svglite::svglite, bg = "white"
   )
-} else {
-  message("Package 'svglite' is unavailable; skipped SVG output.")
 }
 
 message("Saved bar chart files to: ", normalizePath(output_dir, winslash = "/"))

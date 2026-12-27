@@ -1,56 +1,35 @@
-# Indigenous populations and the oral microbiome review
+# Indigenous populations and the oral microbiome
 
-This repository contains cleaned study-level data, R scripts, figures, and selected analysis results supporting a systematic review of oral microbiome research involving Indigenous populations.
+Study-level data and R scripts for a systematic review of 37 studies across 17 countries. The repository reproduces individual plots and numerical summaries. The manuscript figures also include manual layout, labels and map callouts.
 
-The repository is intentionally limited to the files needed to reproduce the main visualisations and the final meta-analyses. Internal extraction notes, article files, manuscript drafts, and superseded analyses are not included.
+## Reproduction
 
-## Repository structure
+Tested with R 4.5.2 on Windows. Install the packages below in R. Arial is used for several plots.
 
-```text
-data/
-  evidence_mapping/   Country, sample type, method, and health-condition summaries
-  alpha_diversity/    Direction-of-effect synthesis data
-  taxa_direction/     Taxonomic direction and significance data
-  meta_analysis/      Generally healthy adult Shannon and Faith's PD data
-  care_principles/    CARE C1-E3 reporting matrix
-
-scripts/
-  evidence_mapping/   Map, donut, and bar-chart scripts
-  alpha_diversity/    Four- and eight-metric alpha-diversity direction figures
-  taxa_direction/     Overall and healthy-population taxa figures
-  meta_analysis/      REML + Hartung-Knapp meta-analysis and sensitivity analysis
-  care_principles/    CARE reporting heatmap
-
-figures/              Selected SVG outputs
-results/              Meta-analysis and CARE summary tables
+```r
+install.packages(c("ggplot2", "dplyr", "tidyr", "patchwork", "scales", "svglite",
+                   "sf", "units", "rnaturalearth", "rnaturalearthdata", "metafor"))
 ```
 
-## Main analyses
+From the repository root, run `Rscript run_all.R`. Add `--svg` to also export vector files locally. Each script can be run separately with Rscript. The scripts read CSVs from `data/`, write PNGs to `figures/` and save summary CSVs in `results/`. File access uses paths relative to the repository. No source workbooks are needed.
 
-### Evidence mapping
+| Manuscript | Folder | Contents |
+| --- | --- | --- |
+| Figure 1 | `evidence_mapping` | Country coverage, health conditions, sample types and profiling methods |
+| Figure 2A | `alpha_diversity` | Four main metrics and an extended eight-metric plot |
+| Figure 2B and 2C | `meta_analysis` | Shannon diversity and Faith's phylogenetic diversity in generally healthy adults |
+| Figure 3 | `taxa_direction` | Generally healthy adult and child comparisons, plus a separate overall top-ten analysis |
+| Figure 4 | `care_principles` | Reporting of 12 CARE indicators |
+| Appendix | `risk_of_bias` and `meta_analysis` | Design-specific assessments and leave-one-study-out plots |
 
-- Geographic distribution of included studies
-- Sample-type occurrences
-- Microbiome-method occurrences
-- Health-condition distribution
+## Reading the data
 
-### Alpha-diversity direction synthesis
-
-The four-metric figure includes Shannon diversity, Chao1 richness, observed richness, and Faith's phylogenetic diversity. The eight-metric version retains the additional measures available in the extracted dataset.
-
-### Taxa direction synthesis
-
-The direction plots distinguish increased, decreased, unchanged, and not mentioned taxa. An asterisk denotes a statistically significant reported difference. Separate figures are provided for the overall synthesis and generally healthy adult/child comparisons.
-
-### Meta-analysis
-
-The final meta-analyses are restricted to generally healthy adults and include:
-
-- Shannon diversity
-- Faith's phylogenetic diversity
-- random-effects models with REML heterogeneity estimation
-- standard Hartung-Knapp adjustment
-- leave-one-study-out sensitivity analyses
+- Figure 1 counts each study once per applicable category. Countries, sample types, methods and conditions can overlap. The map uses Natural Earth boundaries. The country, sample and method files provide aggregate counts. The health summary includes study IDs and coding rules.
+- Figure 1 records reported conditions. The diversity analyses classify comparison groups by recruitment context. For example, the Uganda study has no specific condition reported in Figure 1 and contributes a community-based adult comparison to Figure 2.
+- Alpha diversity and taxonomic directions refer to the Indigenous population relative to its comparator. A study may contribute several comparisons. Use the comparison order within each file and the study ID across files.
+- The overall taxa plot ranks taxa by comparison count, then study count. The generally healthy analysis ranks within age groups by study count, comparison count and significant findings, retaining ten adult and all eight child taxa. Stars follow the extracted significance codes. The overall file records the coding basis, including provisional P < 0.05 coding where study-specific corrections were not independently verified. A missing star does not establish absence of a difference.
+- Meta-analysis inputs contain one row per study per outcome. Group 1 is Indigenous and group 0 is the comparator. The model uses Hedges' g, REML and standard Hartung-Knapp inference. Each outcome includes five studies. The Uganda extraction file documents the digitised quartiles and supplied estimates used for Faith's PD. Reproduction starts from the study-level means and SDs.
+- Risk-of-bias files contain domain scores, totals and overall judgements for 34 cross-sectional and three longitudinal studies. The script checks the domain totals and tabulates the supplied judgements.
 
 ### CARE principles
 
@@ -70,7 +49,3 @@ The CARE heatmap reports whether each study described practices corresponding to
 - E3: for future use
 
 `Y` means the indicator was reported and `NR` means it was not reported.
-
-## Software
-
-Analyses and visualisations were developed in R 4.5.1. Key packages include `ggplot2`, `dplyr`, `tidyr`, `patchwork`, `svglite`, `sf`, `rnaturalearth`, and `metafor`.

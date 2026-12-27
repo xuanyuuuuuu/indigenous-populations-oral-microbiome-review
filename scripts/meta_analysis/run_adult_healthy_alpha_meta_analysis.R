@@ -2,6 +2,7 @@
 # Primary model: random effects with REML heterogeneity estimation and the
 # standard Hartung-Knapp adjustment. Also performs leave-one-study-out analyses.
 
+export_svg <- Sys.getenv("REVIEW_SVG") == "1"
 script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
 script_file <- if (length(script_arg)) {
   normalizePath(sub("^--file=", "", script_arg[1]), mustWork = FALSE)
@@ -10,8 +11,6 @@ script_file <- if (length(script_arg)) {
 }
 
 project_dir <- dirname(dirname(dirname(script_file)))
-project_library <- file.path(project_dir, "R_library")
-if (dir.exists(project_library)) .libPaths(c(project_library, .libPaths()))
 
 required <- c("metafor", "ggplot2", "patchwork", "svglite")
 missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
@@ -31,10 +30,12 @@ analyses <- data.frame(
   stringsAsFactors = FALSE
 )
 
-figure_dir <- file.path(project_dir, "figures", "meta_analysis")
+output_dir <- file.path(
+  project_dir, "figures", "meta_analysis"
+)
 result_dir <- file.path(project_dir, "results", "meta_analysis")
-dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
-dir.create(result_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(result_dir, recursive=TRUE, showWarnings=FALSE)
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 fmt_num <- function(x) formatC(x, format = "fg", digits = 4, flag = "#")
 fmt_p <- function(x) {
@@ -255,13 +256,13 @@ make_forest_plot <- function(dat, fit, title, output_stem) {
 
   fig <- table_plot + forest_plot + plot_layout(widths = c(2.9, 1.0))
   figure_height <- max(2.4, 1.15 + 0.25 * nrow(dat))
-  ggsave(
-    file.path(figure_dir, paste0(output_stem, "_forest.svg")), fig,
+  if (export_svg) ggsave(
+    file.path(output_dir, paste0(output_stem, "_forest.svg")), fig,
     width = 6.75, height = figure_height, units = "in",
     device = svglite::svglite, bg = "white"
   )
   ggsave(
-    file.path(figure_dir, paste0(output_stem, "_forest.png")), fig,
+    file.path(output_dir, paste0(output_stem, "_forest.png")), fig,
     width = 6.75, height = figure_height, units = "in",
     dpi = 350, bg = "white"
   )
@@ -280,62 +281,6 @@ make_loo_outputs <- function(es, fit, dat, id, title) {
     file.path(result_dir, paste0(id, "_leave_one_out.csv")),
     row.names = FALSE
   )
-  report <- capture.output({
-    cat(title, "\n")
-    cat("Random-effects model: REML + standard Hartung-Knapp\n\n")
-    cat("FULL MODEL\n")
-    print(fit)
-    cat("\nLEAVE-ONE-STUDY-OUT MODELS\n")
-    print(result, row.names = FALSE, digits = 5)
-  })
-  writeLines(report, file.path(result_dir, paste0(id, "_leave_one_out.txt")))
-
-  plot_dat <- result
-  plot_dat$label <- ifelse(
-    plot_dat$omitted_study == "None (full model)",
-    "Full model",
-    paste0("Omit ", plot_dat$omitted_study)
-  )
-  plot_dat$label <- factor(plot_dat$label, levels = rev(plot_dat$label))
-
-  p <- ggplot(plot_dat, aes(x = estimate, y = label)) +
-    geom_vline(xintercept = 0, color = "#777777", linewidth = 0.5) +
-    geom_errorbar(
-      aes(xmin = ci.lb, xmax = ci.ub), orientation = "y",
-      width = 0, linewidth = 0.75, color = "#333333"
-    ) +
-    geom_point(
-      aes(fill = omitted_study == "None (full model)"),
-      shape = 21, size = 4.2, color = "white", stroke = 0.35
-    ) +
-    scale_fill_manual(
-      values = c("TRUE" = "#111111", "FALSE" = "#15965B"),
-      guide = "none"
-    ) +
-    labs(
-      title = title,
-      subtitle = "Leave-one-study-out sensitivity analysis (REML + Hartung-Knapp)",
-      x = "Hedges' g (Hartung-Knapp 95% CI)", y = NULL
-    ) +
-    theme_minimal(base_size = 11) +
-    theme(
-      panel.grid.minor = element_blank(),
-      panel.grid.major.y = element_blank(),
-      plot.title = element_text(face = "bold"),
-      plot.margin = margin(10, 14, 10, 10)
-    )
-
-  height <- max(4.2, 1.0 + 0.55 * nrow(plot_dat))
-  ggsave(
-    file.path(figure_dir, paste0(id, "_leave_one_out.svg")), p,
-    width = 8.5, height = height, units = "in",
-    device = svglite::svglite, bg = "white"
-  )
-  ggsave(
-    file.path(figure_dir, paste0(id, "_leave_one_out.png")), p,
-    width = 8.5, height = height, units = "in", dpi = 350, bg = "white"
-  )
-
   # Compact appendix panel: results table and forest plot share the same rows.
   panel_dat <- result
   panel_dat$row_label <- ifelse(
@@ -343,14 +288,11 @@ make_loo_outputs <- function(es, fit, dat, id, title) {
     "Full model", panel_dat$omitted_study
   )
   panel_dat$y <- rev(seq_len(nrow(panel_dat))) + 1
-  header_y <- nrow(panel_dat) + 2.45
+  header_y <- nrow(panel_dat) + 2.58
   subheader_y <- nrow(panel_dat) + 1.82
   rule_y <- nrow(panel_dat) + 1.48
 
   table_part <- ggplot() +
-    annotate("text", x = 0, y = header_y + 0.48,
-             label = paste0(ifelse(id == "faith_pd", "A. ", "B. "), title),
-             hjust = 0, fontface = "bold", size = 3.0) +
     annotate("text", x = 0, y = subheader_y, label = "Study omitted",
              hjust = 0, fontface = "bold", size = 2.35) +
     annotate("text", x = 48, y = header_y, label = "Studies",
@@ -363,7 +305,7 @@ make_loo_outputs <- function(es, fit, dat, id, title) {
              label = "REML + HK, 95% CI", fontface = "bold", size = 2.15) +
     annotate("text", x = 94, y = subheader_y, label = "P value",
              fontface = "bold", size = 2.25) +
-    annotate("text", x = 108, y = subheader_y, label = "I-squared",
+    annotate("text", x = 108, y = subheader_y, label = "I\u00B2",
              fontface = "bold", size = 2.25) +
     geom_segment(aes(x = 0, xend = 114, y = rule_y, yend = rule_y),
                  linewidth = 0.45, color = "#222222") +
@@ -381,7 +323,7 @@ make_loo_outputs <- function(es, fit, dat, id, title) {
     geom_text(data = panel_dat, aes(x = 108, y = y, label = sprintf("%.0f%%", I2)),
               size = 2.15) +
     scale_x_continuous(limits = c(0, 114), expand = c(0, 0)) +
-    scale_y_continuous(limits = c(0.7, header_y + 0.8), expand = c(0, 0)) +
+    scale_y_continuous(limits = c(1.46, header_y + 0.43), expand = c(0, 0)) +
     coord_cartesian(clip = "off") +
     theme_void(base_size = 8) +
     theme(plot.margin = margin(2, 0, 2, 3))
@@ -392,12 +334,12 @@ make_loo_outputs <- function(es, fit, dat, id, title) {
   x_limits <- c(x_min - x_pad, x_max + x_pad)
 
   forest_part <- ggplot(panel_dat, aes(x = estimate, y = y)) +
-    annotate("segment", x = 0, xend = 0, y = 0.7, yend = rule_y,
+    annotate("segment", x = 0, xend = 0, y = 1.46, yend = rule_y,
              linewidth = 0.45, color = "#555555") +
     geom_errorbar(aes(xmin = ci.lb, xmax = ci.ub), orientation = "y",
                   width = 0, linewidth = 0.55, color = "#333333") +
     geom_point(aes(fill = row_label == "Full model"), shape = 22,
-               size = 3.0, stroke = 0.35, color = "#333333") +
+               size = 1.9, stroke = 0.22, color = "#333333") +
     scale_fill_manual(values = c("TRUE" = "#111111", "FALSE" = "#15965B"),
                       guide = "none") +
     annotate("text", x = mean(x_limits), y = header_y, label = "Hedges' g",
@@ -408,7 +350,7 @@ make_loo_outputs <- function(es, fit, dat, id, title) {
              y = rule_y, yend = rule_y, linewidth = 0.45, color = "#222222") +
     scale_x_continuous(limits = x_limits, breaks = scales::breaks_pretty(n = 5),
                        expand = c(0, 0)) +
-    scale_y_continuous(limits = c(0.7, header_y + 0.8), breaks = NULL,
+    scale_y_continuous(limits = c(1.46, header_y + 0.43), breaks = NULL,
                        expand = c(0, 0)) +
     labs(x = "Non-Indigenous higher        Indigenous higher", y = NULL) +
     theme_classic(base_size = 8) +
@@ -416,7 +358,7 @@ make_loo_outputs <- function(es, fit, dat, id, title) {
           axis.text.x = element_text(size = 7), axis.title.x = element_text(size = 7.2),
           plot.margin = margin(2, 3, 2, 0))
 
-  compact_panel <- table_part + forest_part + plot_layout(widths = c(3.05, 1.0))
+  compact_panel <- table_part + forest_part + plot_layout(widths = c(2.15, 1.0))
   list(result = result, panel = compact_panel)
 }
 
@@ -440,19 +382,11 @@ write.csv(
   row.names = FALSE
 )
 
-appendix_panel <- wrap_plots(loo_panels, ncol = 1)
-ggsave(
-  file.path(figure_dir, "leave_one_out_panel.svg"),
-  appendix_panel, width = 8.25, height = 7.1, units = "in",
-  device = svglite::svglite, bg = "white"
-)
-ggsave(
-  file.path(figure_dir, "leave_one_out_panel.png"),
-  appendix_panel, width = 8.25, height = 7.1, units = "in",
-  dpi = 600, bg = "white"
-)
-
-message(
-  "Saved two REML + standard Hartung-Knapp analyses to: ",
-  normalizePath(figure_dir, winslash = "/")
-)
+# Separate appendix figures in manuscript order, without embedded titles.
+for (i in match(c("shannon", "faith_pd"), analyses$id)) {
+  stem <- file.path(output_dir, paste0(analyses$id[i], "_leave_one_out"))
+  if (export_svg) ggsave(paste0(stem, ".svg"), loo_panels[[i]], width=7.2, height=1.95,
+         device=svglite::svglite, bg="white")
+  ggsave(paste0(stem, ".png"), loo_panels[[i]], width=7.2, height=1.95,
+         dpi=600, bg="white")
+}

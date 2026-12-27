@@ -1,5 +1,6 @@
 # Direction matrix for reported alpha-diversity indices.
 
+export_svg <- Sys.getenv("REVIEW_SVG") == "1"
 script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
 script_file <- if (length(script_arg) > 0L) {
   normalizePath(sub("^--file=", "", script_arg[1]), mustWork = FALSE)
@@ -8,10 +9,6 @@ script_file <- if (length(script_arg) > 0L) {
 }
 
 project_dir <- dirname(dirname(dirname(script_file)))
-project_library <- file.path(project_dir, "R_library")
-if (dir.exists(project_library)) {
-  .libPaths(c(project_library, .libPaths()))
-}
 
 required_packages <- c("dplyr", "ggplot2", "patchwork", "svglite")
 missing_packages <- required_packages[
@@ -290,7 +287,7 @@ ggsave(
   paste0(base_file, ".png"), fig,
   width=20.5, height=9.4, units="in", dpi=400, bg="white"
 )
-ggsave(
+if (export_svg) ggsave(
   paste0(base_file, ".svg"), fig,
   width=20.5, height=9.4, units="in",
   device=svglite::svglite, bg="white"

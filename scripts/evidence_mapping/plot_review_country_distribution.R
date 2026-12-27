@@ -2,8 +2,8 @@
 
 # Draw the geographic coverage of studies by continent.
 # Hue identifies the continent; dark/light shading identifies review inclusion.
-# The original count-gradient map remains in plot_review_country_distribution.R.
 
+export_svg <- Sys.getenv("REVIEW_SVG") == "1"
 script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
 script_file <- if (length(script_arg) > 0L) {
   normalizePath(sub("^--file=", "", script_arg[1]), mustWork = FALSE)
@@ -15,10 +15,6 @@ script_file <- if (length(script_arg) > 0L) {
 }
 
 project_dir <- dirname(dirname(dirname(script_file)))
-project_library <- file.path(project_dir, "R_library")
-if (dir.exists(project_library)) {
-  .libPaths(c(project_library, .libPaths()))
-}
 
 required_packages <- c(
   "ggplot2", "sf", "rnaturalearth", "dplyr", "units"
@@ -43,10 +39,7 @@ suppressPackageStartupMessages({
   library(units)
 })
 
-review_data <- read.csv(
-  file.path(project_dir, "data", "evidence_mapping", "country_studies.csv"),
-  stringsAsFactors = FALSE
-)
+review_data <- read.csv(file.path(project_dir, "data", "evidence_mapping", "country_studies.csv"))
 
 # The saturated versions of these hues mark countries represented in the review.
 continent_colours <- c(
@@ -161,14 +154,13 @@ ggsave(
   paste0(base_file, ".png"), map_plot,
   width = 180, height = 125, units = "mm", dpi = 600, bg = "white"
 )
-if (requireNamespace("svglite", quietly = TRUE)) {
-  ggsave(
+
+if (export_svg) {
+  if (export_svg) ggsave(
     paste0(base_file, ".svg"), map_plot,
     width = 180, height = 125, units = "mm",
     device = svglite::svglite, bg = "white"
   )
-} else {
-  message("Package 'svglite' is unavailable; skipped SVG output.")
 }
 
 message("Saved continent-colour map files to: ", normalizePath(output_dir, winslash = "/"))

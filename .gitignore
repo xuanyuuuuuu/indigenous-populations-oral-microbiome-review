@@ -7,3 +7,6 @@ renv/library/
 ~$*
 .DS_Store
 Thumbs.db
+
+/figures/**/*.svg
+/figures/**/*.pdf

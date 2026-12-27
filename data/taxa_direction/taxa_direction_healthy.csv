@@ -1,4 +1,4 @@
-﻿Comparison_order,Study_ID,Comparison,Age_group,Health_status,Taxon,Direction,Extraction_IDs,First_Author,Year,Plot_label,Significance
+Comparison_order,Study_ID,Comparison,Age_group,Health_status,Taxon,Direction,Extraction_IDs,First_Author,Year,Plot_label,Significance
 1,1,Zang vs Han,Adults,Generally healthy,Actinomyces,Higher,1-T27,Hao,2021,"Hao et al. (2021)
 Zang vs Han",Not significant
 1,1,Zang vs Han,Adults,Generally healthy,Alloprevotella,Higher,1-T29,Hao,2021,"Hao et al. (2021)
@@ -31,8 +31,6 @@ Zang vs Han",Not significant
 Zang vs Han",Not significant
 1,1,Zang vs Han,Adults,Generally healthy,Veillonella,Higher,1-T25,Hao,2021,"Hao et al. (2021)
 Zang vs Han",Not significant
-2,1,Zang vs Han,Adults,Generally healthy,Porphyromonas,Lower,1-T08,Hao,2021,"Hao et al. (2021)
-Zang vs Han",Significant
 4,2,Tibetan vs Han,Adults,Generally healthy,Alloprevotella,Lower,2-T21,Dong,2021,"Dong et al. (2021)
 Tibetan vs Han",Significant
 4,2,Tibetan vs Han,Adults,Generally healthy,Centipeda,Lower,2-T31,Dong,2021,"Dong et al. (2021)
@@ -307,3 +305,5 @@ Native Alaskans vs Germans",Significant
 Native Alaskans vs Germans",Significant
 24,32,Native Alaskans vs Germans,Adults,Generally healthy,Veillonella,Lower,32-T28,Li,2014,"Li et al. (2014)
 Native Alaskans vs Germans",Significant
+25,37,Batwa vs Bakiga,Adults,Generally healthy,Fusobacterium,Higher,37-T01,Ademola-Popoola,2026,"Ademola-Popoola et al. (2026)
+Batwa vs Bakiga",Significant

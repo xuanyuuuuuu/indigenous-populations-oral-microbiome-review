@@ -2,6 +2,7 @@
 
 # Donut chart of microbiome-method occurrences in the included studies.
 
+export_svg <- Sys.getenv("REVIEW_SVG") == "1"
 script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
 script_file <- if (length(script_arg) > 0L) {
   normalizePath(sub("^--file=", "", script_arg[1]), mustWork = FALSE)
@@ -10,10 +11,6 @@ script_file <- if (length(script_arg) > 0L) {
 }
 
 project_dir <- dirname(dirname(dirname(script_file)))
-project_library <- file.path(project_dir, "R_library")
-if (dir.exists(project_library)) {
-  .libPaths(c(project_library, .libPaths()))
-}
 
 required_packages <- c("ggplot2", "dplyr", "scales")
 missing_packages <- required_packages[
@@ -34,11 +31,7 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
-microbiome_methods <- read.csv(
-  file.path(project_dir, "data", "evidence_mapping", "microbiome_methods.csv"),
-  stringsAsFactors = FALSE,
-  check.names = FALSE
-)
+microbiome_methods <- read.csv(file.path(project_dir, "data", "evidence_mapping", "microbiome_methods.csv"))
 
 microbiome_methods <- microbiome_methods |>
   mutate(
@@ -114,14 +107,13 @@ ggsave(
   paste0(base_file, ".png"), donut_plot,
   width = 175, height = 105, units = "mm", dpi = 600, bg = "white"
 )
-if (requireNamespace("svglite", quietly = TRUE)) {
-  ggsave(
+
+if (export_svg) {
+  if (export_svg) ggsave(
     paste0(base_file, ".svg"), donut_plot,
     width = 175, height = 105, units = "mm",
     device = svglite::svglite, bg = "white"
   )
-} else {
-  message("Package 'svglite' is unavailable; skipped SVG output.")
 }
 
 message("Saved donut chart files to: ", normalizePath(output_dir, winslash = "/"))

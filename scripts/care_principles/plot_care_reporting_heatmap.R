@@ -2,6 +2,7 @@
 # Input: data/care_principles/care_indicators.csv
 # Outputs: publication-ready SVG and 600 dpi PNG
 
+export_svg <- Sys.getenv("REVIEW_SVG") == "1"
 script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
 script_file <- if (length(script_arg)) {
   normalizePath(sub("^--file=", "", script_arg[1]), mustWork = FALSE)
@@ -10,12 +11,11 @@ script_file <- if (length(script_arg)) {
 }
 
 project_dir <- dirname(dirname(dirname(script_file)))
-project_library <- file.path(project_dir, "R_library")
-if (dir.exists(project_library)) .libPaths(c(project_library, .libPaths()))
 
 required <- c("dplyr", "tidyr", "ggplot2", "svglite")
 missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing)) stop("Missing packages: ", paste(missing, collapse = ", "))
+
 
 library(dplyr)
 library(tidyr)
@@ -26,10 +26,10 @@ if (.Platform$OS.type == "windows") {
 }
 
 input_file <- file.path(project_dir, "data", "care_principles", "care_indicators.csv")
-figure_dir <- file.path(project_dir, "figures", "care_principles")
+output_dir <- file.path(project_dir, "figures", "care_principles")
 result_dir <- file.path(project_dir, "results", "care_principles")
-dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
-dir.create(result_dir, recursive = TRUE, showWarnings = FALSE)
+dir.create(result_dir, recursive=TRUE, showWarnings=FALSE)
+dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 codes <- c("C1", "C2", "C3", "A1", "A2", "A3", "R1", "R2", "R3", "E1", "E2", "E3")
 
@@ -82,8 +82,8 @@ extract_year <- function(x) {
   as.integer(tail(hits, 1))
 }
 
-dat <- read.csv(input_file, stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8")
-needed <- c("Study(Author; Country; Year)", codes)
+dat <- read.csv(input_file, check.names = FALSE, encoding = "UTF-8")
+needed <- c("Study(Author; Country; Year)", "Year", codes)
 if (!all(needed %in% names(dat))) {
   stop("care_indicators.csv is missing required columns: ", paste(setdiff(needed, names(dat)), collapse = ", "))
 }
@@ -139,7 +139,7 @@ header_ymin <- n_studies + 0.75
 header_ymax <- n_studies + 2.55
 group_ymin <- n_studies + 2.75
 group_ymax <- n_studies + 4.15
-summary_y <- -1.15
+summary_y <- -0.60
 
 p <- ggplot() +
   # Study-by-subprinciple matrix
@@ -155,12 +155,12 @@ p <- ggplot() +
   ) +
   geom_text(
     data = study_summary, aes(x = 13, y = y, label = label),
-    family = "Arial", fontface = "bold", size = 3.25, color = "#1A1A1A"
+    family = "Arial", fontface = "bold", size = 3.65, color = "#1A1A1A"
   ) +
   # Study labels
   geom_text(
     data = dat, aes(x = 0.38, y = y, label = study_label),
-    hjust = 1, family = "Arial", size = 3.25, color = "#1A1A1A"
+    hjust = 1, family = "Arial", size = 3.65, color = "#1A1A1A"
   ) +
   # Subprinciple header cells
   geom_rect(
@@ -169,7 +169,7 @@ p <- ggplot() +
     fill = "#F4F7F8", color = "white", linewidth = 0.6
   ) +
   geom_text(
-    data = definitions, aes(x = x, y = header_ymax - 0.72, label = code),
+    data = definitions, aes(x = x, y = header_ymax - 0.88, label = code),
     family = "Arial", fontface = "bold", size = 4.6
   ) +
   # CARE group bands
@@ -187,18 +187,18 @@ p <- ggplot() +
            fill = "#E5EAED", color = "white", linewidth = 0.7) +
   annotate("text", x = 13, y = (header_ymin + group_ymax) / 2,
            label = "Indicators\nReported\n(n/12)", family = "Arial",
-           fontface = "bold", size = 3.45, lineheight = 0.95) +
+           fontface = "bold", size = 3.9, lineheight = 0.95) +
   # Left header block
-  annotate("rect", xmin = -3.9, xmax = 0.45, ymin = header_ymin, ymax = group_ymax,
+  annotate("rect", xmin = -2.1, xmax = 0.45, ymin = header_ymin, ymax = group_ymax,
            fill = "#EDF2F5", color = "white", linewidth = 0.7) +
-  annotate("text", x = -3.62, y = (header_ymin + group_ymax) / 2,
-           label = sprintf("Study (n = %d)", n_studies), hjust = 0,
+  annotate("text", x = -0.825, y = (header_ymin + group_ymax) / 2,
+           label = sprintf("Study (n = %d)", n_studies), hjust = 0.5,
            family = "Arial", fontface = "bold", size = 4.6) +
   # Summary row
-  annotate("rect", xmin = -3.9, xmax = 0.45, ymin = summary_y - 0.70, ymax = summary_y + 0.70,
+  annotate("rect", xmin = -2.1, xmax = 0.45, ymin = summary_y - 0.70, ymax = summary_y + 0.70,
            fill = summary_fill, color = "white", linewidth = 0.6) +
-  annotate("text", x = -3.62, y = summary_y, label = "Reported, n (%)",
-           hjust = 0, family = "Arial", fontface = "bold", size = 4.0) +
+  annotate("text", x = -0.825, y = summary_y, label = "Reported, n (%)",
+           hjust = 0.5, family = "Arial", fontface = "bold", size = 4.0) +
   geom_tile(
     data = summary_dat, aes(x = x, y = summary_y),
     width = 0.98, height = 1.4, fill = summary_fill, color = "white", linewidth = 0.6
@@ -215,31 +215,30 @@ p <- ggplot() +
     labels = c("Reported (Y)", "Not reported (NR)"),
     name = NULL
   ) +
-  scale_x_continuous(limits = c(-3.9, 13.5), expand = c(0, 0)) +
-  scale_y_continuous(limits = c(summary_y - 0.8, group_ymax + 0.25), expand = c(0, 0)) +
+  scale_x_continuous(limits = c(-2.1, 13.5), expand = c(0, 0)) +
+  scale_y_continuous(limits = c(summary_y - 0.8, group_ymax + 0.03), expand = c(0, 0)) +
   coord_cartesian(clip = "off") +
-  labs(title = sprintf("CARE-related practices across studies (n = %d)", n_studies)) +
   guides(fill = guide_legend(override.aes = list(color = NA), nrow = 1)) +
   theme_void(base_family = "Arial") +
   theme(
-    plot.title = element_text(family = "Arial", face = "bold", size = 21, hjust = 0,
-                              margin = margin(b = 14)),
     legend.position = "bottom",
     legend.justification = "center",
     legend.text = element_text(family = "Arial", size = 10),
-    legend.key.width = grid::unit(0.55, "in"),
-    plot.margin = margin(12, 18, 12, 12)
+    legend.key.width = grid::unit(38, "pt"),
+    legend.key.height = grid::unit(16, "pt"),
+    legend.margin = margin(0,0,0,0),
+    legend.box.spacing = grid::unit(5, "pt"),
+    plot.margin = margin(1,1,2,1)
   )
+svg_file <- file.path(output_dir, "care_reporting_heatmap.svg")
+png_file <- file.path(output_dir, "care_reporting_heatmap.png")
 
-svg_file <- file.path(figure_dir, "care_reporting_heatmap.svg")
-png_file <- file.path(figure_dir, "care_reporting_heatmap.png")
-
-ggsave(svg_file, p, width = 16.8, height = 13.2, units = "in",
+if (export_svg) ggsave(svg_file, p, width = 14, height = (19.6 * n_studies + 132) / 72, units = "in",
        device = svglite::svglite, bg = "white")
-ggsave(png_file, p, width = 16.8, height = 13.2, units = "in",
+ggsave(png_file, p, width = 14, height = (19.6 * n_studies + 132) / 72, units = "in",
        dpi = 600, bg = "white", limitsize = FALSE)
 
 write.csv(summary_dat[, c("code", "reported", "percent")],
           file.path(result_dir, "care_reporting_summary.csv"), row.names = FALSE)
 
-message("Saved CARE heatmap to: ", normalizePath(figure_dir, winslash = "/"))
+message("Saved CARE heatmap to: ", normalizePath(output_dir, winslash = "/"))

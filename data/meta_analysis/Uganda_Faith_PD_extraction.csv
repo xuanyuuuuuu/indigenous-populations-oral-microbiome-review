@@ -1,0 +1,3 @@
+Extraction_ID,Study,Source,Metric,Group,Population,n_collected,n_extracted,Q1,Median,Q3,IQR,Estimated_mean,Estimated_SD,Method,Reported_Kruskal_Wallis_P
+37-A01,Ademola-Popoola 2026,Preprint Fig 1A,Faith PD,Indigenous,Batwa,90,89,15.4714,18.1539,19.8617,4.3903,17.8106,3.3084,Reviewer-supplied estimates from digitised quartiles,0.16
+37-A01,Ademola-Popoola 2026,Preprint Fig 1A,Faith PD,Comparator,Bakiga,10,8,14.7977,15.4074,17.3587,2.5610,15.9097,2.2883,Reviewer-supplied estimates from digitised quartiles,0.16

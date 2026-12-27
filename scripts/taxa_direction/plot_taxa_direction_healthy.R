@@ -1,6 +1,7 @@
 # Direction synthesis for taxa reported in generally healthy adults and children.
 # Taxa are selected separately within each age group.
 
+export_svg <- Sys.getenv("REVIEW_SVG") == "1"
 script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
 script_file <- if (length(script_arg) > 0L) {
   normalizePath(sub("^--file=", "", script_arg[1]), mustWork = FALSE)
@@ -9,10 +10,6 @@ script_file <- if (length(script_arg) > 0L) {
 }
 
 project_dir <- dirname(dirname(dirname(script_file)))
-project_library <- file.path(project_dir, "R_library")
-if (dir.exists(project_library)) {
-  .libPaths(c(project_library, .libPaths()))
-}
 
 required_packages <- c("dplyr", "ggplot2", "tidyr", "patchwork", "svglite")
 missing_packages <- required_packages[
@@ -53,8 +50,8 @@ dat <- raw %>%
 
 direction_levels <- c("Increased", "Decreased", "Unchanged", "Not mentioned")
 direction_palette <- c(
-  "Increased" = "#A2B8DA",
-  "Decreased" = "#E9ABB0",
+  "Increased" = "#4C82C3",
+  "Decreased" = "#F1714C",
   "Unchanged" = "#8CCECC",
   "Not mentioned" = "#F3DAC9"
 )
@@ -197,7 +194,7 @@ make_panel <- function(panel_data, panel_letter, age_label, show_legend = TRUE) 
     scale_fill_manual(
       values = direction_palette,
       limits = direction_levels,
-      breaks = direction_levels,
+      breaks = setdiff(direction_levels, "Unchanged"),
       drop = FALSE,
       name = "Direction"
     ) +
@@ -227,7 +224,7 @@ make_panel <- function(panel_data, panel_letter, age_label, show_legend = TRUE) 
         keyheight = grid::unit(5.8, "mm"),
         override.aes = list(
           shape = 22, size = 7,
-          fill = unname(direction_palette), color = "transparent", alpha = 1
+          fill = unname(direction_palette[setdiff(direction_levels, "Unchanged")]), color = "transparent", alpha = 1
         )
       )
     ) +
@@ -294,7 +291,7 @@ base_file <- file.path(
   "taxa_direction_healthy"
 )
 
-ggsave(
+if (export_svg) ggsave(
   paste0(base_file, ".svg"), figure,
   width = 13.5, height = 12.4, units = "in",
   device = svglite::svglite, bg = "white"

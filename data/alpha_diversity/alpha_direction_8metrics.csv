@@ -1,4 +1,4 @@
-﻿Comparison_order,Study_ID,Comparison,Age_group,Health_status,Metric,Direction,Extraction_IDs,First_Author,Year,Plot_label
+Comparison_order,Study_ID,Comparison,Age_group,Health_status,Metric,Direction,Extraction_IDs,First_Author,Year,Plot_label
 1,1,Zang vs Han (500 m),Adults,Generally healthy,Shannon,Not reported,,Hao,2021,"Hao et al. (2021)
 Zang vs Han (Plain)"
 1,1,Zang vs Han (500 m),Adults,Generally healthy,Simpson,Not reported,,Hao,2021,"Hao et al. (2021)
@@ -335,21 +335,21 @@ Indigenous  vs Non-Indigenous Australian"
 Indigenous  vs Non-Indigenous Australian"
 21,22,Indigenous Australian vs Non-Indigenous Australian,Adults,Mixed,Pielou evenness,Not reported,,Handsley-Davis,2022,"Handsley-Davis et al. (2022)
 Indigenous  vs Non-Indigenous Australian"
-22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Not assessed/reported,Shannon,Not reported,,Ozga,2016,"Ozga et al. (2016)
+22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Mixed,Shannon,Not reported,,Ozga,2016,"Ozga et al. (2016)
 Cheyenne and Arapaho vs non-native Oklahoma"
-22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Not assessed/reported,Simpson,Not reported,,Ozga,2016,"Ozga et al. (2016)
+22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Mixed,Simpson,Not reported,,Ozga,2016,"Ozga et al. (2016)
 Cheyenne and Arapaho vs non-native Oklahoma"
-22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Not assessed/reported,Chao1,Not reported,,Ozga,2016,"Ozga et al. (2016)
+22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Mixed,Chao1,Not reported,,Ozga,2016,"Ozga et al. (2016)
 Cheyenne and Arapaho vs non-native Oklahoma"
-22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Not assessed/reported,Observed richness,Lower,27-A01,Ozga,2016,"Ozga et al. (2016)
+22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Mixed,Observed richness,Lower,27-A01,Ozga,2016,"Ozga et al. (2016)
 Cheyenne and Arapaho vs non-native Oklahoma"
-22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Not assessed/reported,Phylogenetic diversity (PD),Lower,27-A02,Ozga,2016,"Ozga et al. (2016)
+22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Mixed,Phylogenetic diversity (PD),Lower,27-A02,Ozga,2016,"Ozga et al. (2016)
 Cheyenne and Arapaho vs non-native Oklahoma"
-22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Not assessed/reported,ACE,Not reported,,Ozga,2016,"Ozga et al. (2016)
+22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Mixed,ACE,Not reported,,Ozga,2016,"Ozga et al. (2016)
 Cheyenne and Arapaho vs non-native Oklahoma"
-22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Not assessed/reported,BWPD (0.25),Not reported,,Ozga,2016,"Ozga et al. (2016)
+22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Mixed,BWPD (0.25),Not reported,,Ozga,2016,"Ozga et al. (2016)
 Cheyenne and Arapaho vs non-native Oklahoma"
-22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Not assessed/reported,Pielou evenness,Not reported,,Ozga,2016,"Ozga et al. (2016)
+22,27,Cheyenne and Arapaho vs non-native Oklahoma,Adults,Mixed,Pielou evenness,Not reported,,Ozga,2016,"Ozga et al. (2016)
 Cheyenne and Arapaho vs non-native Oklahoma"
 23,35,Baka/Nzime vs industrialised,Adults,Mixed,Shannon,Lower,35-A02,Velsko,2023,"Velsko et al. (2023)
 Baka/Nzime vs industrialised"
@@ -495,3 +495,19 @@ Batwa vs Sierra Leone agriculturalists"
 Batwa vs Sierra Leone agriculturalists"
 31,32,Batwa vs Sierra Leone agriculturalists,Adults,Generally healthy,Pielou evenness,Not reported,,Li,2014,"Li et al. (2014)
 Batwa vs Sierra Leone agriculturalists"
+32,37,Batwa vs Bakiga,Adults,Generally healthy,Shannon,Not reported,,Ademola-Popoola,2026,"Ademola-Popoola et al. (2026)
+Batwa vs Bakiga"
+32,37,Batwa vs Bakiga,Adults,Generally healthy,Simpson,Not reported,,Ademola-Popoola,2026,"Ademola-Popoola et al. (2026)
+Batwa vs Bakiga"
+32,37,Batwa vs Bakiga,Adults,Generally healthy,Chao1,Not reported,,Ademola-Popoola,2026,"Ademola-Popoola et al. (2026)
+Batwa vs Bakiga"
+32,37,Batwa vs Bakiga,Adults,Generally healthy,Observed richness,Not reported,,Ademola-Popoola,2026,"Ademola-Popoola et al. (2026)
+Batwa vs Bakiga"
+32,37,Batwa vs Bakiga,Adults,Generally healthy,Phylogenetic diversity (PD),Higher,37-A01,Ademola-Popoola,2026,"Ademola-Popoola et al. (2026)
+Batwa vs Bakiga"
+32,37,Batwa vs Bakiga,Adults,Generally healthy,ACE,Not reported,,Ademola-Popoola,2026,"Ademola-Popoola et al. (2026)
+Batwa vs Bakiga"
+32,37,Batwa vs Bakiga,Adults,Generally healthy,BWPD (0.25),Not reported,,Ademola-Popoola,2026,"Ademola-Popoola et al. (2026)
+Batwa vs Bakiga"
+32,37,Batwa vs Bakiga,Adults,Generally healthy,Pielou evenness,Not reported,,Ademola-Popoola,2026,"Ademola-Popoola et al. (2026)
+Batwa vs Bakiga"

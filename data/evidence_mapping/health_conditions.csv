@@ -1,7 +1,38 @@
-Health_Condition,n
-Generally healthy,10
-Dental caries,10
-Not assessed/reported,8
-Systemic conditions,4
-Periodontal conditions,3
-Dental fluorosis,1
+Study_ID,Author,Year,Generally healthy,Dental caries,Not assessed/reported,Periodontal / peri-implant conditions,Systemic conditions,Dental fluorosis,Mixed oral health (unspecified),Title
+13,Tang,2025,1,0,0,0,1,0,0,Differences in oral microbiota associated with type 2 diabetes mellitus between the Dai and Han populations.
+9,Yu,2024,0,1,0,0,0,0,0,Temporal variation in the oral microbiome and the prediction of early childhood caries in different ethnicities.
+11,Zhang,2024,1,0,0,0,0,0,0,Ethnicity-based analysis of supragingival plaque composition and dental health behaviors in healthy subjects without caries.
+21,Ryu,2024,1,0,0,0,0,0,0,Nepali oral microbiomes reflect a gradient of lifestyles from traditional to industrialized.
+3,Du,2023,1,0,0,1,0,0,0,Periodontal microbiota in Tibetans and Hans periodontitis patients at different altitudes
+17,Dobon,2023,1,0,0,0,0,0,0,The making of the oral microbiome in Agta hunter-gatherers.
+35,Velsko,2023,0,0,0,0,0,0,1,High conservation of the dental plaque microbiome across populations with differing subsistence strategies and levels of market integration
+22,Handsley-Davis,2022,1,0,0,1,0,0,0,Heritage-specific oral microbiota in Indigenous Australian dental calculus
+1,Hao,2021,1,0,0,0,0,0,0,Comparative analysis of oral microbiome from Zang and Han populations living at different altitudes
+2,Dong,2021,1,0,0,0,0,0,0,Comparative Study of Oral Bacteria and Fungi Microbiota in Tibetan and Chinese Han Living at Different Altitude
+5,Liu,2021,1,0,0,0,0,0,0,"Oral Microbiota of Children Is Conserved across Han, Tibetan and Hui Groups and Is Correlated with Diet and Gut Microbiota"
+10,Yun,2019,0,1,0,0,0,0,0,Illumina-based sequencing analysis of pathogenic microorganisms in dental caries patients of different Chinese ethnic groups
+8,Gao,2018,1,0,0,1,0,0,0,Differential expressions of biomarkers in gingival crevicular fluid of Han and Uygur populations with peri-implantitis
+16,Lassalle,2018,1,0,0,0,0,0,0,Oral microbiomes from hunter-gatherers and traditional farmers reveal shifts in commensal balance and pathogen load linked to diet
+27,Ozga,2016,0,0,0,0,1,0,0,Oral microbiome diversity among Cheyenne and Arapaho individuals from Oklahoma
+36,Clemente,2015,0,0,1,0,0,0,0,The microbiome of uncontacted Amerindians
+32,Li,2014,1,0,0,0,0,0,0,"Comparative analysis of the human saliva microbiome from different climate zones: Alaska, Germany, and Africa"
+33,Kidd,2014,0,0,1,0,0,0,0,Exome capture from saliva produces high quality genomic and metagenomic data
+29,Sun,2026,0,0,1,0,0,0,0,Rapid microbiome restructuring associated with medical exposure in remote Amazonian Indigenous communities
+6,Yu,2025,0,1,0,0,0,0,0,Salivary microbiome and metabolome profiles associated with dental caries in Tibetan children from high-altitude regions
+7,Li,2025,1,0,0,0,0,0,0,Diversity in the bacterial communities of oral saliva from different genders of the Tibetan Population
+20,Zuali,2025,1,0,0,0,0,0,0,"Distinct oral microbiome profiles in substance users in the high-incidence Mizo tribal community, Northeast India."
+24,Nath,2025,0,1,0,0,0,0,0,The sociobiome–oral microbiome mediates dental caries among Indigenous Australians
+30,Vásquez-Toasa,2025,0,1,0,1,0,0,0,Oral Microbiome and Edentulism During Pregnancy: 16S rRNA Gene Analysis of an Indigenous Community—A Pilot Study
+12,Luo,2024,1,0,0,0,0,1,0,Identifying the oral microbiome of adolescents with and without dental fluorosis based on full-length 16S rRNA gene sequencing.
+31,Araújo,2023,0,0,1,0,0,0,0,Oral microbiome homogeneity across diverse human groups from southern Africa: first results from southwestern Angola and Zimbabwe
+15,Ma,2022,0,1,0,0,0,0,0,Comparison of the Oral Microbiota Structure among People from the Same Ethnic Group Living in Different Environments
+19,Yeo,2022,0,0,0,0,1,0,0,"The Oral, Gut Microbiota and Cardiometabolic Health of Indigenous Orang Asli Communities."
+4,Liu,2021,1,0,0,0,0,0,0,Effects of altitude on human oral microbes
+23,Handsley-Davis,2021,0,1,0,0,0,0,0,Biocultural Drivers of Salivary Microbiota in Australian Aboriginal and Torres Strait Islander Children
+25,Skelly,2020,0,1,0,0,0,0,0,Response of Salivary Microbiota to Caries Preventive Treatment in Aboriginal and Torres Strait Islander Children
+34,Sprockett,2020,0,0,1,0,0,0,0,"Microbiota assembly, structure, and dynamics among Tsimane horticulturalists of the Bolivian Amazon"
+18,Yeo,2019,0,0,0,0,1,0,0,Health and saliva microbiomes of a semi-urbanized indigenous tribe in Peninsular Malaysia.
+14,Zhou,2017,0,1,0,0,0,0,0,"Microbial community structure in saliva from children of the Baoan nationality with or without dental caries in Gansu, China"
+26,Agnello,2017,0,1,0,0,0,0,0,Microbiome Associated with Severe Caries in Canadian First Nations Children
+28,Contreras,2010,1,0,0,0,0,0,0,The bacterial microbiota in the oral mucosa of rural Amerindians
+37,Ademola-Popoola,2026,0,0,1,0,0,0,0,Evolutionary Histories and Environments Shape Ugandan and Global Oral Microbiomes

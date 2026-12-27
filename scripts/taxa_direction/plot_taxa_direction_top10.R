@@ -1,6 +1,7 @@
 # Heatmap of direction and reported statistical significance for the most
 # frequently reported taxa across study comparisons.
 
+export_svg <- Sys.getenv("REVIEW_SVG") == "1"
 script_arg <- grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)
 script_file <- if (length(script_arg) > 0L) {
   normalizePath(sub("^--file=", "", script_arg[1]), mustWork = FALSE)
@@ -9,10 +10,6 @@ script_file <- if (length(script_arg) > 0L) {
 }
 
 project_dir <- dirname(dirname(dirname(script_file)))
-project_library <- file.path(project_dir, "R_library")
-if (dir.exists(project_library)) {
-  .libPaths(c(project_library, .libPaths()))
-}
 
 required_packages <- c("ggplot2", "dplyr", "tidyr", "svglite")
 missing_packages <- required_packages[
@@ -97,8 +94,8 @@ comparisons <- raw %>%
 
 direction_levels <- c("Increased", "Decreased", "Unchanged", "Not mentioned")
 direction_palette <- c(
-  "Increased" = "#A2B8DA",
-  "Decreased" = "#E9ABB0",
+  "Increased" = "#4C82C3",
+  "Decreased" = "#F1714C",
   "Unchanged" = "#8CCECC",
   "Not mentioned" = "#F3DAC9"
 )
@@ -225,6 +222,10 @@ heatmap_plot <- ggplot() +
     width = 0.98, height = 0.98, color = "white", linewidth = 0.32
   ) +
   geom_text(
+    data = heatmap_data %>% filter(Direction_plot == "Unchanged"),
+    aes(x = x, y = y, label = Direction), size = 2.5, color = "#1F2933"
+  ) +
+  geom_text(
     data = heatmap_data %>% filter(is_significant),
     aes(x = x + 0.38, y = y + 0.36, label = "*"),
     hjust = 1, vjust = 1, size = 4.3, fontface = "bold", color = "#1F2933"
@@ -239,7 +240,7 @@ heatmap_plot <- ggplot() +
   ) +
   scale_fill_manual(
     values = direction_palette,
-    breaks = direction_levels,
+    breaks = setdiff(direction_levels, "Unchanged"),
     drop = FALSE,
     name = "Direction"
   ) +
@@ -301,7 +302,7 @@ base_file <- file.path(output_dir, "taxa_direction_top10")
 figure_height <- max(8.2, 2.6 + 0.36 * nrow(comparisons))
 figure_width <- max(10.8, 5.8 + 0.92 * length(top_taxa))
 
-ggsave(
+if (export_svg) ggsave(
   paste0(base_file, ".svg"), heatmap_plot,
   width = figure_width, height = figure_height, units = "in",
   device = svglite::svglite, bg = "white"
