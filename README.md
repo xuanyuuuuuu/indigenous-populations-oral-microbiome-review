@@ -6,12 +6,12 @@ This repository contains the study-level data, statistical analysis and visualiz
 
 The repository includes six analytical components:
 
-1. **Evidence mapping** — Geographic distribution and study characteristics
-2. **Alpha diversity** — Direction-of-effect synthesis
-3. **Meta-analysis** — Random-effects meta-analyses and leave-one-study-out sensitivity analyses
-4. **Taxonomic differences** — Direction-of-effect synthesis
-5. **CARE Principles** — Assessment of CARE-aligned reporting
-6. **Risk of bias** — Study-level methodological assessment
+1. **Evidence mapping**: Geographic distribution and study characteristics
+2. **Alpha diversity**: Direction-of-effect synthesis
+3. **Meta-analysis**: Random-effects meta-analyses and leave-one-study-out sensitivity analyses
+4. **Taxonomic differences**: Direction-of-effect synthesis
+5. **CARE Principles**: Assessment of CARE-aligned reporting
+6. **Risk of bias**: Study-level methodological assessment
 
 ## Repository structure
 
